@@ -25,6 +25,44 @@
 
 <body>
 
+<!-- POPUP DE BIENVENIDA -->
+<div id="welcomePopup" class="welcome-popup" role="dialog" aria-modal="true" aria-label="Bienvenido a Technical Center">
+  <div class="welcome-popup__panel">
+    <img src="assets/banners/popup-problemas-iphone.png" alt="¿Tienes problemas con tu iPhone? Nosotros te ayudamos. Servicios de reparación profesional de iPhone." class="welcome-popup__image">
+    <button type="button" class="welcome-popup__close" id="closeWelcomePopup" aria-label="Cerrar anuncio"></button>
+    <button type="button" class="welcome-popup__enter" id="enterWelcomeSite" aria-label="Ingresar al sitio"></button>
+  </div>
+</div>
+
+<style>
+.welcome-popup{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.welcome-popup[hidden]{display:none}
+.welcome-popup__panel{position:relative;width:min(94vw,820px);max-height:94vh;aspect-ratio:1169/1280;display:flex;align-items:center;justify-content:center}
+.welcome-popup__image{display:block;width:100%;height:100%;object-fit:contain;border-radius:16px;box-shadow:0 18px 70px rgba(0,110,255,.28)}
+.welcome-popup__close,.welcome-popup__enter{position:absolute;border:0;background:transparent;cursor:pointer;padding:0}
+/* Zonas interactivas sobre la X y el botón dibujados en el banner */
+.welcome-popup__close{top:14.2%;right:4.2%;width:8.5%;height:7.5%;border-radius:50%}
+.welcome-popup__enter{left:23%;top:73%;width:54%;height:9%;border-radius:50px}
+.welcome-popup__close:focus-visible,.welcome-popup__enter:focus-visible{outline:3px solid #22c7ff;outline-offset:3px}
+@media(max-width:600px){.welcome-popup{padding:5px}.welcome-popup__panel{width:96vw;max-height:92vh}.welcome-popup__image{border-radius:10px}}
+</style>
+
+<script>
+(function(){
+  const popup=document.getElementById('welcomePopup');
+  const closeButton=document.getElementById('closeWelcomePopup');
+  const enterButton=document.getElementById('enterWelcomeSite');
+  if(!popup||!closeButton||!enterButton)return;
+  function closePopup(){popup.hidden=true;document.body.style.overflow='';}
+  document.body.style.overflow='hidden';
+  closeButton.addEventListener('click',closePopup);
+  enterButton.addEventListener('click',closePopup);
+  popup.addEventListener('click',function(event){if(event.target===popup)closePopup();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!popup.hidden)closePopup();});
+})();
+</script>
+
+
 <div class="background"></div>
 
 <!-- Splash -->
